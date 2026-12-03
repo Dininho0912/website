@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Informatics &amp; Computing Engineering | FEUP</title>
+  <meta name="description" content="Interactive resume for an Informatics and Computing Engineering undergraduate student at FEUP — Faculdade de Engenharia da Universidade do Porto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#about" class="brand" aria-label="Resume Home">
+        <span class="brand-mark" aria-hidden="true">FE</span>
+        <span class="brand-text">
+          <strong>FEUP</strong>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span>L.EIC</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link active" data-section="about">About</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
+          <li><a href="#languages" class="nav-link" data-section="languages">Languages</a></li>
+          <li><a href="#contacts" class="nav-link" data-section="contacts">Contacts</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="print-btn" class="btn btn-secondary btn-sm no-print" title="Print or save as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / About Section -->
+    <section id="about" class="hero-section section-anchor">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>B.Sc. Student · FEUP (Universidade do Porto)</span>
+          </div>
+
+          <!-- Replace [Your Name] below with your full name -->
+          <h1 class="hero-title">
+            <span class="editable-name">Tomás Pereira da Silva</span>
+            <span class="hero-role">Informatics &amp; Computing Engineering Student</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Undergraduate in <strong>Informatics and Computing Engineering</strong> at
+            <strong>FEUP — Faculdade de Engenharia da Universidade do Porto</strong>.
+          </p>
+
+          <p class="hero-description">
+            Building a strong engineering foundation across low-level systems and object-oriented software development,
+            modern web applications, Python data analysis, virtualized and containerized environments, and core cybersecurity practices.
+          </p>
+
+          <div class="hero-cta no-print">
+            <a href="#skills" class="btn btn-primary">
+              <span>Explore Skills</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#certificates" class="btn btn-secondary">View Certificates</a>
+            <button type="button" id="hero-print-btn" class="btn btn-ghost">Print Resume</button>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Quick Profile Summary">
+          <div class="profile-card-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="profile-tag">profile.json</span>
+          </div>
+          <div class="profile-card-body">
+            <dl class="profile-metrics">
+              <div class="metric-row">
+                <dt>Institution</dt>
+                <dd>FEUP · Universidade do Porto</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Degree</dt>
+                <dd>B.Sc. Informatics &amp; Computing Eng. (L.EIC)</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Programming</dt>
+                <dd><code>C++</code> · <code>Java</code> · <code>Python</code> · <code>C</code> · <code>Haskell</code> · <code>Prolog</code> · <code>SQL</code></dd>
+              </div>
+              <div class="metric-row">
+                <dt>Web &amp; Data</dt>
+                <dd><code>HTML</code> · <code>CSS</code> · <code>JS</code> · <code>AJAX</code> · <code>Laravel</code> · <code>Pandas</code></dd>
+              </div>
+              <div class="metric-row">
+                <dt>Systems &amp; Sec</dt>
+                <dd><code>VMs</code> · <code>Docker</code> · <code>Networks</code> · <code>Cybersecurity</code></dd>
+              </div>
+              <div class="metric-row">
+                <dt>Languages</dt>
+                <dd>Portuguese (Native) · English (C1)</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section section-anchor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Academic Background</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <article class="edu-card reveal">
+          <div class="edu-timeline-marker" aria-hidden="true">
+            <span class="marker-dot"></span>
+          </div>
+          <div class="edu-content">
+            <div class="edu-top">
+              <div>
+                <h3 class="edu-degree">Bachelor's in Informatics and Computing Engineering (L.EIC)</h3>
+                <p class="edu-institution">
+                  FEUP — Faculdade de Engenharia da Universidade do Porto
+                  <span class="edu-location">· Porto, Portugal</span>
+                </p>
+              </div>
+              <span class="badge badge-accent">In Progress</span>
+            </div>
+
+            <p class="edu-summary">
+              Comprehensive engineering curriculum combining computer science theory, software architecture,
+              systems programming, databases, web development, data processing, and security fundamentals.
+            </p>
+
+            <div class="edu-actions">
+              <button
+                type="button"
+                id="toggle-coursework"
+                class="coursework-toggle no-print"
+                aria-expanded="false"
+                aria-controls="coursework-drawer"
+              >
+                <span>Core Focus Areas &amp; Coursework</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="coursework-drawer" class="coursework-drawer" hidden>
+              <div class="coursework-grid">
+                <div class="coursework-item">
+                  <h4>Algorithms &amp; Data Structures</h4>
+                  <p>Complexity analysis, trees, graphs, and efficient problem solving in C and C++.</p>
+                </div>
+                <div class="coursework-item">
+                  <h4>Object-Oriented &amp; Software Design</h4>
+                  <p>Modular architecture, design patterns, and automated testing using Java and Python.</p>
+                </div>
+                <div class="coursework-item">
+                  <h4>Web Technologies &amp; Asynchronous Apps</h4>
+                  <p>Semantic HTML, responsive CSS, interactive JavaScript, and dynamic AJAX data flows.</p>
+                </div>
+                <div class="coursework-item">
+                  <h4>Systems, Virtualization &amp; Security</h4>
+                  <p>Operating system fundamentals, virtual machines, Docker containers, and cybersecurity principles.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="section section-alt section-anchor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Core Competencies</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">
+            Filter by domain, search for a technology, or click any card to inspect practical capabilities.
+          </p>
+        </div>
+
+        <!-- Interactive Filter & Search Controls -->
+        <div class="skills-toolbar reveal no-print">
+          <div class="filter-tabs" role="tablist" aria-label="Filter technical skills by category">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="programming">Programming</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">Web Development</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="data">Data Analysis</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="infrastructure">Infrastructure</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cybersecurity">Cybersecurity</button>
+          </div>
+
+          <div class="skills-meta-controls">
+            <label class="skill-search-wrap" for="skill-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="skill-search" placeholder="Search skills..." aria-label="Search technical skills" />
+            </label>
+            <span id="skills-count" class="skills-count" aria-live="polite">Showing 17 of 17 skills</span>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid" id="skills-grid">
+          <!-- Programming -->
+          <article class="skill-card reveal" data-category="programming" data-name="C++" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">C++</h3>
+            <p class="skill-brief">STL, memory management, algorithms, and high-performance object-oriented programming.</p>
+            <div class="skill-detail">
+              <p>Used for algorithmic problem solving, graph &amp; tree structures, and performance-critical university coursework.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="Java" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="18" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">Java</h3>
+            <p class="skill-brief">Object-oriented design, interfaces, collections, and structured application architecture.</p>
+            <div class="skill-detail">
+              <p>Applied to modular software projects, SOLID design principles, exception handling, and unit-tested systems.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="Python" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-brief">Scripting, automation, rapid prototyping, and scientific/data workflows.</p>
+            <div class="skill-detail">
+              <p>Utilized for data processing pipelines, CLI utilities, automation scripts, and rapid computational experiments.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="C" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">C</h3>
+            <p class="skill-brief">Pointers, manual memory allocation, low-level systems programming, and POSIX interfaces.</p>
+            <div class="skill-detail">
+              <p>Built solid fundamentals in memory layout, structs, file I/O, process handling, and debugging low-level code.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="Haskell" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">Haskell</h3>
+            <p class="skill-brief">Pure functional programming, strong static typing, recursion, and higher-order abstractions.</p>
+            <div class="skill-detail">
+              <p>Applied to algebraic data types, lazy evaluation, list comprehensions, and declarative problem solving.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="Prolog" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="6" cy="19" r="2"></circle>
+                  <circle cx="18" cy="19" r="2"></circle>
+                  <line x1="11" y1="7" x2="7" y2="17"></line>
+                  <line x1="13" y1="7" x2="17" y2="17"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">Prolog</h3>
+            <p class="skill-brief">Logic programming, facts and rules, unification, backtracking, and search algorithms.</p>
+            <div class="skill-detail">
+              <p>Used for declarative reasoning, constraint satisfaction, state-space search, and symbolic AI exercises.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming" data-name="SQL" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Programming</span>
+            </div>
+            <h3 class="skill-name">SQL</h3>
+            <p class="skill-brief">Relational database design, complex queries, joins, indexing, and data integrity.</p>
+            <div class="skill-detail">
+              <p>Experienced in schema normalization, aggregations, views, transactions, and querying structured datasets.</p>
+            </div>
+          </article>
+
+          <!-- Web Development -->
+          <article class="skill-card reveal" data-category="web" data-name="HTML" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Web Development</span>
+            </div>
+            <h3 class="skill-name">HTML</h3>
+            <p class="skill-brief">Semantic markup, accessible document structure, forms, and SEO-friendly layouts.</p>
+            <div class="skill-detail">
+              <p>Focused on clean HTML5 landmarks, ARIA accessibility attributes, and maintainable page structure.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="web" data-name="CSS" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <span class="skill-domain">Web Development</span>
+            </div>
+            <h3 class="skill-name">CSS</h3>
+            <p class="skill-brief">Responsive Grid &amp; Flexbox, custom properties, theming, and fluid UI transitions.</p>
+            <div class="skill-detail">
+              <p>Experienced in mobile-first responsive layouts, design tokens, dark/light themes, and print stylesheets.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="web" data-name="JavaScript" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="skill-domain">Web Development</span>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-brief">DOM manipulation, event-driven UI logic, ES6+ syntax, and client-side state.</p>
+            <div class="skill-detail">
+              <p>Implements interactive web interfaces, asynchronous data handling, form validation, and modular frontend code.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="web" data-name="AJAX" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Web Development</span>
+            </div>
+            <h3 class="skill-name">AJAX</h3>
+            <p class="skill-brief">Asynchronous HTTP requests, JSON API integration, and seamless partial UI updates.</p>
+            <div class="skill-detail">
+              <p>Builds responsive client-server interactions without full page reloads using asynchronous fetch and XHR patterns.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="web" data-name="Laravel" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+                  <polyline points="3 7 12 12 21 7"></polyline>
+                  <line x1="12" y1="22" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Web Development</span>
+            </div>
+            <h3 class="skill-name">Laravel</h3>
+            <p class="skill-brief">PHP MVC web framework, routing, Blade templates, Eloquent ORM, and backend APIs.</p>
+            <div class="skill-detail">
+              <p>Develops structured full-stack web applications with migrations, authentication, validation, and database models.</p>
+            </div>
+          </article>
+
+          <!-- Data Analysis -->
+          <article class="skill-card reveal" data-category="data" data-name="Pandas" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Data Analysis</span>
+            </div>
+            <h3 class="skill-name">Pandas</h3>
+            <p class="skill-brief">Data cleaning, DataFrame transformation, aggregation, and exploratory analysis in Python.</p>
+            <div class="skill-detail">
+              <p>Processes structured CSV/JSON datasets, handles missing values, performs grouping/merging, and extracts insights.</p>
+            </div>
+          </article>
+
+          <!-- Infrastructure -->
+          <article class="skill-card reveal" data-category="infrastructure" data-name="Virtual Machines" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="8" rx="2"></rect>
+                  <rect x="2" y="13" width="20" height="8" rx="2"></rect>
+                  <line x1="6" y1="7" x2="6.01" y2="7"></line>
+                  <line x1="6" y1="17" x2="6.01" y2="17"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Infrastructure</span>
+            </div>
+            <h3 class="skill-name">Virtual Machines</h3>
+            <p class="skill-brief">VM provisioning, guest OS configuration, virtual networking, and isolated test labs.</p>
+            <div class="skill-detail">
+              <p>Configures Linux/Windows virtualized environments for development sandboxing, snapshots, and network testing.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="infrastructure" data-name="Docker" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Infrastructure</span>
+            </div>
+            <h3 class="skill-name">Docker</h3>
+            <p class="skill-brief">Containerization, Dockerfiles, reproducible builds, and isolated service workflows.</p>
+            <div class="skill-detail">
+              <p>Packages applications with consistent dependencies using containers, volumes, and multi-service local setups.</p>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="infrastructure" data-name="Networks" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="5" rx="1"></rect>
+                  <rect x="2" y="17" width="6" height="5" rx="1"></rect>
+                  <rect x="16" y="17" width="6" height="5" rx="1"></rect>
+                  <path d="M12 7v5M5 17v-5h14v5"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Infrastructure</span>
+            </div>
+            <h3 class="skill-name">Networks</h3>
+            <p class="skill-brief">TCP/IP stack, DNS, HTTP/HTTPS, subnetting, routing, and network diagnostics.</p>
+            <div class="skill-detail">
+              <p>Understands client-server communication, socket fundamentals, firewalls, and packet-level troubleshooting.</p>
+            </div>
+          </article>
+
+          <!-- Cybersecurity -->
+          <article class="skill-card reveal" data-category="cybersecurity" data-name="Cybersecurity" tabindex="0" aria-expanded="false">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Cybersecurity</span>
+            </div>
+            <h3 class="skill-name">Cybersecurity</h3>
+            <p class="skill-brief">Security fundamentals, threat awareness, secure coding habits, and network defense concepts.</p>
+            <div class="skill-detail">
+              <p>Applies least-privilege practices, input validation awareness, system hardening basics, and safe lab analysis.</p>
+            </div>
+          </article>
+        </div>
+
+        <p id="skills-empty" class="skills-empty" hidden>No skills match your current search or filter.</p>
+      </div>
+    </section>
+
+    <!-- Certificates Section (3 Dedicated Spots) -->
+    <section id="certificates" class="section section-anchor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Credentials &amp; Training</span>
+          <h2 class="section-title">Certificates</h2>
+          <p class="section-subtitle">
+            Three dedicated certificate slots ready for credentials. Use "Customize / Preview" to test entries interactively, or edit the HTML directly.
+          </p>
+        </div>
+
+        <!--
+          CERTIFICATES GUIDE:
+          To hardcode a certificate permanently, edit the placeholder content inside
+          the corresponding .cert-slot article below (slot 1, 2, or 3).
+          You can also click "Customize / Preview" in the browser to preview entries (saved in localStorage).
+        -->
+        <div class="certificates-grid">
+          <!-- Certificate Spot 01 -->
+          <article class="cert-slot reveal" data-slot="1">
+            <div class="cert-slot-top">
+              <span class="cert-number">Certificate 01</span>
+              <span class="cert-status-badge" data-cert-status>Available Slot</span>
+            </div>
+            <div class="cert-slot-body" data-cert-body>
+              <div class="cert-icon-frame" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <h3 class="cert-title" data-cert-title>Certificate Title Placeholder</h3>
+              <dl class="cert-meta">
+                <div>
+                  <dt>Issuing Organization</dt>
+                  <dd data-cert-issuer>— To be added —</dd>
+                </div>
+                <div>
+                  <dt>Issue Date</dt>
+                  <dd data-cert-date>— YYYY-MM —</dd>
+                </div>
+                <div>
+                  <dt>Credential Link</dt>
+                  <dd data-cert-link-wrap><span class="cert-link-placeholder">Pending credential URL</span></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="cert-slot-footer no-print">
+              <button type="button" class="btn btn-secondary btn-sm cert-edit-btn" data-slot-btn="1">
+                Customize / Preview
+              </button>
+            </div>
+          </article>
+
+          <!-- Certificate Spot 02 -->
+          <article class="cert-slot reveal" data-slot="2">
+            <div class="cert-slot-top">
+              <span class="cert-number">Certificate 02</span>
+              <span class="cert-status-badge" data-cert-status>Available Slot</span>
+            </div>
+            <div class="cert-slot-body" data-cert-body>
+              <div class="cert-icon-frame" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <h3 class="cert-title" data-cert-title>Certificate Title Placeholder</h3>
+              <dl class="cert-meta">
+                <div>
+                  <dt>Issuing Organization</dt>
+                  <dd data-cert-issuer>— To be added —</dd>
+                </div>
+                <div>
+                  <dt>Issue Date</dt>
+                  <dd data-cert-date>— YYYY-MM —</dd>
+                </div>
+                <div>
+                  <dt>Credential Link</dt>
+                  <dd data-cert-link-wrap><span class="cert-link-placeholder">Pending credential URL</span></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="cert-slot-footer no-print">
+              <button type="button" class="btn btn-secondary btn-sm cert-edit-btn" data-slot-btn="2">
+                Customize / Preview
+              </button>
+            </div>
+          </article>
+
+          <!-- Certificate Spot 03 -->
+          <article class="cert-slot reveal" data-slot="3">
+            <div class="cert-slot-top">
+              <span class="cert-number">Certificate 03</span>
+              <span class="cert-status-badge" data-cert-status>Available Slot</span>
+            </div>
+            <div class="cert-slot-body" data-cert-body>
+              <div class="cert-icon-frame" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <h3 class="cert-title" data-cert-title>Certificate Title Placeholder</h3>
+              <dl class="cert-meta">
+                <div>
+                  <dt>Issuing Organization</dt>
+                  <dd data-cert-issuer>— To be added —</dd>
+                </div>
+                <div>
+                  <dt>Issue Date</dt>
+                  <dd data-cert-date>— YYYY-MM —</dd>
+                </div>
+                <div>
+                  <dt>Credential Link</dt>
+                  <dd data-cert-link-wrap><span class="cert-link-placeholder">Pending credential URL</span></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="cert-slot-footer no-print">
+              <button type="button" class="btn btn-secondary btn-sm cert-edit-btn" data-slot-btn="3">
+                Customize / Preview
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="section section-alt section-anchor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Communication</span>
+          <h2 class="section-title">Languages</h2>
+        </div>
+
+        <div class="languages-grid">
+          <article class="lang-card reveal">
+            <div class="lang-header">
+              <div>
+                <h3 class="lang-name">Portuguese</h3>
+                <p class="lang-sub">Full native fluency in speaking, reading, and technical writing.</p>
+              </div>
+              <span class="badge badge-native">Native</span>
+            </div>
+            <div class="lang-meter-row">
+              <div class="lang-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Portuguese proficiency: Native">
+                <div class="lang-bar-fill" data-level="100%"></div>
+              </div>
+              <span class="lang-percent">100%</span>
+            </div>
+          </article>
+
+          <article class="lang-card reveal">
+            <div class="lang-header">
+              <div>
+                <h3 class="lang-name">English</h3>
+                <p class="lang-sub">Advanced CEFR C1 proficiency for engineering documentation, collaboration, and research.</p>
+              </div>
+              <span class="badge badge-accent">Advanced · C1</span>
+            </div>
+            <div class="lang-meter-row">
+              <div class="lang-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="English proficiency: Advanced C1">
+                <div class="lang-bar-fill" data-level="90%"></div>
+              </div>
+              <span class="lang-percent">C1</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blank Contacts Section at the End -->
+    <section id="contacts" class="section section-anchor">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Contacts</h2>
+        </div>
+
+        <div class="contacts-blank-canvas reveal" aria-label="Contacts">
+          <!-- Contacts section: add your email, phone, GitHub, LinkedIn, or contact form here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Informatics &amp; Computing Engineering · FEUP</p>
+      <a href="#top" class="back-to-top no-print">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Accessible Certificate Preview / Customize Modal -->
+  <div id="cert-modal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="cert-modal-title">Customize Certificate 01</h2>
+        <button type="button" id="cert-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="cert-form" class="modal-form">
+        <input type="hidden" id="cert-slot-input" value="1" />
+        <div class="form-field">
+          <label for="cert-title-input">Certificate Title</label>
+          <input type="text" id="cert-title-input" required placeholder="e.g., Introduction to Cybersecurity" maxlength="100" />
+        </div>
+        <div class="form-field">
+          <label for="cert-issuer-input">Issuing Organization</label>
+          <input type="text" id="cert-issuer-input" required placeholder="e.g., Cisco Networking Academy" maxlength="80" />
+        </div>
+        <div class="form-field">
+          <label for="cert-date-input">Issue Date</label>
+          <input type="text" id="cert-date-input" placeholder="e.g., 2026-05" maxlength="32" />
+        </div>
+        <div class="form-field">
+          <label for="cert-url-input">Credential URL (optional)</label>
+          <input type="url" id="cert-url-input" placeholder="https://..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cert-clear-btn" class="btn btn-ghost">Clear Slot</button>
+          <div class="modal-actions-right">
+            <button type="button" id="cert-cancel-btn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Preview</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
