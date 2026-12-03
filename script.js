@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
   const THEME_STORAGE_KEY = "feup_resume_theme";
-  const CERT_STORAGE_KEY = "feup_resume_certs_v1";
 
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
@@ -155,6 +154,12 @@ document.addEventListener("DOMContentLoaded", () => {
     navLinks.forEach((link) => {
       link.addEventListener("click", closeMobileMenu);
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -250,197 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* --------------------------------------------------------------------------
-   * 6. Certificates Interactive 3-Slot Preview Modal
-   * ----------------------------------------------------------------------- */
-  function isSafeHttpUrl(rawUrl) {
-    if (!rawUrl) return false;
-    try {
-      const parsed = new URL(rawUrl);
-      return parsed.protocol === "http:" || parsed.protocol === "https:";
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function loadStoredCertificates() {
-    try {
-      const raw = localStorage.getItem(CERT_STORAGE_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function saveStoredCertificates(data) {
-    try {
-      localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(data));
-    } catch (_) {
-      // Ignore storage unavailability
-    }
-  }
-
-  function initCertificates() {
-    const slots = Array.from(document.querySelectorAll(".cert-slot"));
-    const modal = document.getElementById("cert-modal");
-    const modalTitle = document.getElementById("cert-modal-title");
-    const modalClose = document.getElementById("cert-modal-close");
-    const modalCancel = document.getElementById("cert-cancel-btn");
-    const certClearBtn = document.getElementById("cert-clear-btn");
-    const certForm = document.getElementById("cert-form");
-
-    const slotInput = document.getElementById("cert-slot-input");
-    const titleInput = document.getElementById("cert-title-input");
-    const issuerInput = document.getElementById("cert-issuer-input");
-    const dateInput = document.getElementById("cert-date-input");
-    const urlInput = document.getElementById("cert-url-input");
-
-    let certData = loadStoredCertificates();
-    let lastFocusedBtn = null;
-
-    function renderSlot(slotEl) {
-      const slotId = slotEl.getAttribute("data-slot");
-      const entry = certData[slotId];
-
-      const statusEl = slotEl.querySelector("[data-cert-status]");
-      const titleEl = slotEl.querySelector("[data-cert-title]");
-      const issuerEl = slotEl.querySelector("[data-cert-issuer]");
-      const dateEl = slotEl.querySelector("[data-cert-date]");
-      const linkWrapEl = slotEl.querySelector("[data-cert-link-wrap]");
-
-      if (entry && entry.title) {
-        slotEl.classList.add("is-filled");
-        if (statusEl) statusEl.textContent = "Preview Active";
-        if (titleEl) titleEl.textContent = entry.title;
-        if (issuerEl) issuerEl.textContent = entry.issuer || "—";
-        if (dateEl) dateEl.textContent = entry.date || "—";
-
-        if (linkWrapEl) {
-          linkWrapEl.textContent = "";
-          if (isSafeHttpUrl(entry.url)) {
-            const anchor = document.createElement("a");
-            anchor.href = entry.url;
-            anchor.target = "_blank";
-            anchor.rel = "noopener noreferrer";
-            anchor.className = "cert-link";
-            anchor.textContent = "View Credential";
-            linkWrapEl.appendChild(anchor);
-          } else {
-            const span = document.createElement("span");
-            span.className = "cert-link-placeholder";
-            span.textContent = "No credential URL provided";
-            linkWrapEl.appendChild(span);
-          }
-        }
-      } else {
-        slotEl.classList.remove("is-filled");
-        if (statusEl) statusEl.textContent = "Available Slot";
-        if (titleEl) titleEl.textContent = "Certificate Title Placeholder";
-        if (issuerEl) issuerEl.textContent = "— To be added —";
-        if (dateEl) dateEl.textContent = "— YYYY-MM —";
-
-        if (linkWrapEl) {
-          linkWrapEl.textContent = "";
-          const span = document.createElement("span");
-          span.className = "cert-link-placeholder";
-          span.textContent = "Pending credential URL";
-          linkWrapEl.appendChild(span);
-        }
-      }
-    }
-
-    function renderAllSlots() {
-      slots.forEach(renderSlot);
-    }
-
-    function openModal(slotId, triggerBtn) {
-      if (!modal) return;
-      lastFocusedBtn = triggerBtn || null;
-      const existing = certData[slotId] || {};
-
-      if (modalTitle) {
-        modalTitle.textContent = `Customize Certificate 0${slotId}`;
-      }
-      if (slotInput) slotInput.value = slotId;
-      if (titleInput) titleInput.value = existing.title || "";
-      if (issuerInput) issuerInput.value = existing.issuer || "";
-      if (dateInput) dateInput.value = existing.date || "";
-      if (urlInput) urlInput.value = existing.url || "";
-
-      modal.hidden = false;
-      if (titleInput) titleInput.focus();
-    }
-
-    function closeModal() {
-      if (!modal || modal.hidden) return;
-      modal.hidden = true;
-      if (lastFocusedBtn && typeof lastFocusedBtn.focus === "function") {
-        lastFocusedBtn.focus();
-      }
-    }
-
-    slots.forEach((slotEl) => {
-      const btn = slotEl.querySelector(".cert-edit-btn");
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const slotId = slotEl.getAttribute("data-slot");
-          openModal(slotId, btn);
-        });
-      }
-    });
-
-    if (certForm) {
-      certForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const slotId = slotInput ? slotInput.value : "1";
-        const title = titleInput ? titleInput.value.trim() : "";
-        const issuer = issuerInput ? issuerInput.value.trim() : "";
-        const date = dateInput ? dateInput.value.trim() : "";
-        const url = urlInput ? urlInput.value.trim() : "";
-
-        if (!title || !issuer) return;
-
-        certData[slotId] = { title, issuer, date, url };
-        saveStoredCertificates(certData);
-        renderAllSlots();
-        closeModal();
-      });
-    }
-
-    if (certClearBtn) {
-      certClearBtn.addEventListener("click", () => {
-        const slotId = slotInput ? slotInput.value : "1";
-        delete certData[slotId];
-        saveStoredCertificates(certData);
-        renderAllSlots();
-        closeModal();
-      });
-    }
-
-    if (modalClose) modalClose.addEventListener("click", closeModal);
-    if (modalCancel) modalCancel.addEventListener("click", closeModal);
-
-    if (modal) {
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-          closeModal();
-        }
-      });
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeModal();
-        closeMobileMenu();
-      }
-    });
-
-    renderAllSlots();
-  }
-
-  /* --------------------------------------------------------------------------
-   * 7. Print & Back to Top Actions
+   * 6. Print & Back to Top Actions
    * ----------------------------------------------------------------------- */
   function initPrint() {
     printButtons.forEach((btn) => {
@@ -469,7 +284,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initCourseworkDrawer();
   initSkills();
-  initCertificates();
   initPrint();
   initBackToTop();
 });
