@@ -12,7 +12,7 @@ Designed with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Aut
 | :--- | :--- |
 | **Theme Switcher** | Toggle between **Light** (beige & deep autumn orange) and **Dark** (slate & autumn orange) modes, persisted via `localStorage` with `prefers-color-scheme` detection. |
 | **Scroll Progress & Spy** | Top reading-progress indicator and sticky glassmorphic navbar with automatic active-section highlighting. |
-| **Interactive Skills Grid** | Filter **20 technical skills** by domain, search in real time, and click or press `Enter`/`Space` on any card to expand details. |
+| **Interactive Skills Grid** | Filter   **20 technical skills** by domain, search in real time, and click or press `Enter`/`Space` on any card to expand details. |
 | **Animated Languages** | Proficiency bars for **Portuguese (Native)** and **English (Advanced · C1)** animated on scroll. |
 | **Print / PDF Ready** | Dedicated `@media print` styles that hide interactive controls and format my resume cleanly for saving as a PDF. |
 | **Zero Dependencies** | Pure HTML5, CSS3, and vanilla JavaScript with inline SVG icons — works offline by opening `index.html` directly. |
