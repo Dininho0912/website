@@ -16,6 +16,10 @@
   --accent-text: #b83c09;
   --hero-glow: rgba(194, 65, 12, 0.22);
 
+  --accent-secondary: #d97706;
+  --accent-secondary-soft: rgba(217, 119, 6, 0.14);
+  --accent-secondary-text: #92400e;
+
   --success-bg: rgba(16, 185, 129, 0.12);
   --success-text: #047857;
 
@@ -51,6 +55,10 @@
   --accent-text: #fb923c;
   --hero-glow: rgba(234, 88, 12, 0.26);
 
+  --accent-secondary: #f8fafc;
+  --accent-secondary-soft: rgba(248, 250, 252, 0.12);
+  --accent-secondary-text: #f8fafc;
+
   --success-bg: rgba(16, 185, 129, 0.16);
   --success-text: #34d399;
 
@@ -78,9 +86,9 @@
   --accent-text: #145e35;
   --hero-glow: rgba(29, 122, 70, 0.2);
 
-  --floral: #d64b7a;
-  --floral-soft: rgba(214, 75, 122, 0.15);
-  --floral-text: #ab2b57;
+  --accent-secondary: #d64b7a;
+  --accent-secondary-soft: rgba(214, 75, 122, 0.15);
+  --accent-secondary-text: #ab2b57;
 
   --shadow-sm: 0 1px 2px rgba(11, 34, 57, 0.07);
   --shadow-md: 0 8px 24px -4px rgba(11, 34, 57, 0.1);
@@ -105,39 +113,47 @@
   --accent-text: #4ade80;
   --hero-glow: rgba(31, 138, 82, 0.26);
 
-  --floral: #f4729e;
-  --floral-soft: rgba(244, 114, 158, 0.18);
-  --floral-text: #f9a8c4;
+  --accent-secondary: #f4729e;
+  --accent-secondary-soft: rgba(244, 114, 158, 0.18);
+  --accent-secondary-text: #f9a8c4;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 26px -4px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
 }
 
-[data-season="spring"] .scroll-progress {
-  background: linear-gradient(90deg, var(--accent), var(--floral));
+/* Shared Seasonal Accent Rules (Golden Ratio ~14% Secondary Accent) */
+.status-dot,
+.window-dots span:nth-child(2) {
+  background: var(--accent-secondary);
 }
 
-[data-season="spring"] .status-dot,
-[data-season="spring"] .window-dots span:nth-child(2) {
-  background: var(--floral);
+[data-theme="dark"]:not([data-season="spring"]) .status-pill,
+[data-theme="dark"]:not([data-season="spring"]) .edu-card .badge,
+[data-theme="dark"]:not([data-season="spring"]) .cert-status-badge,
+[data-theme="dark"]:not([data-season="spring"]) .soft-pill {
+  border: 1px solid rgba(248, 250, 252, 0.18);
 }
 
-[data-season="spring"] .marker-dot {
-  background: var(--floral);
-  box-shadow: 0 0 0 4px var(--floral-soft);
+[data-theme="dark"]:not([data-season="spring"]) .window-dots span:nth-child(3) {
+  background: rgba(248, 250, 252, 0.55);
 }
 
-[data-season="spring"] .section-eyebrow {
-  color: var(--floral-text);
+.marker-dot {
+  background: var(--accent-secondary);
+  box-shadow: 0 0 0 4px var(--accent-secondary-soft);
 }
 
-[data-season="spring"] .edu-card .badge,
-[data-season="spring"] .cert-status-badge,
-[data-season="spring"] .soft-pill,
-[data-season="spring"] .cert-icon-frame {
-  background: var(--floral-soft);
-  color: var(--floral-text);
+.section-eyebrow {
+  color: var(--accent-secondary-text);
+}
+
+.edu-card .badge,
+.cert-status-badge,
+.soft-pill,
+.cert-icon-frame {
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary-text);
 }
 
 *,
@@ -224,7 +240,7 @@ svg {
   left: 0;
   width: 0%;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
   z-index: 120;
   transition: width 60ms linear;
 }
@@ -950,7 +966,7 @@ svg {
 .cert-slot {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 22px;
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -996,9 +1012,9 @@ svg {
 }
 
 .cert-slot.is-filled .cert-status-badge {
-  background: var(--success-bg);
+  background: var(--accent-secondary-soft);
   border-color: transparent;
-  color: var(--success-text);
+  color: var(--accent-secondary-text);
 }
 
 .cert-icon-frame {
@@ -1026,7 +1042,7 @@ svg {
 .cert-meta {
   display: grid;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .cert-meta dt {
@@ -1459,6 +1475,7 @@ a.contact-card:hover {
   transition: opacity 500ms ease, transform 500ms ease;
 }
 
+.reveal[data-revealed="true"],
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);

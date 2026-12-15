@@ -9,20 +9,20 @@ export const SEASONS = [
     id: "summer",
     label: "Summer",
     hasCustomPalette: false,
-    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+    swatches: ["#f6f1e7", "#c2410c", "#d97706"],
   },
   {
     id: "autumn",
     label: "Autumn",
     isDefault: true,
     hasCustomPalette: true,
-    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+    swatches: ["#f6f1e7", "#c2410c", "#d97706"],
   },
   {
     id: "winter",
     label: "Winter",
     hasCustomPalette: false,
-    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+    swatches: ["#f6f1e7", "#c2410c", "#d97706"],
   },
 ];
 

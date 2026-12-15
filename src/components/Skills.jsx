@@ -89,7 +89,7 @@ export function Skills() {
           </div>
         </div>
 
-        <div className="skills-grid" id="skills-grid">
+        <div className="skills-grid reveal" id="skills-grid">
           {TECHNICAL_SKILLS.map((skill) => {
             const isVisible = filteredSkills.includes(skill);
             const isExpanded = expandedSkills.has(skill.name);
@@ -97,7 +97,7 @@ export function Skills() {
             return (
               <article
                 key={skill.name}
-                className={`skill-card reveal${isExpanded ? " is-expanded" : ""}`}
+                className={`skill-card${isExpanded ? " is-expanded" : ""}`}
                 data-category={skill.category}
                 data-name={skill.name}
                 tabIndex={0}

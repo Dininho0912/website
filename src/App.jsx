@@ -89,7 +89,7 @@ export default function App() {
     const sections = document.querySelectorAll("main section[id]");
 
     if (!("IntersectionObserver" in window)) {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
+      revealEls.forEach((el) => el.setAttribute("data-revealed", "true"));
       return;
     }
 
@@ -97,7 +97,7 @@ export default function App() {
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.setAttribute("data-revealed", "true");
             observer.unobserve(entry.target);
           }
         });
