@@ -3,7 +3,7 @@ export const SEASONS = [
     id: "spring",
     label: "Spring",
     hasCustomPalette: true,
-    swatches: ["#eaf4fb", "#1d7a46", "#d64b7a"],
+    swatches: ["#cde9fb", "#1d7a46", "#d64b7a"],
   },
   {
     id: "summer",
