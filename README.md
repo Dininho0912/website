@@ -1,8 +1,8 @@
 # Tomás Pereira da Silva — Interactive Resume Website
 
-My personal, responsive, zero-dependency resume website built while studying **Informatics and Computing Engineering (L.EIC)** at **FEUP — Faculdade de Engenharia da Universidade do Porto**.
+My personal, responsive resume website built with **React + Vite** while studying **Informatics and Computing Engineering (L.EIC)** at **FEUP — Faculdade de Engenharia da Universidade do Porto**.
 
-Designed with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Autumn Orange** dark theme, interactive skill filtering and search, animated language proficiency bars, and a print-ready PDF layout (incomplete).
+I designed it with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Autumn Orange** dark theme, interactive skill filtering and search, animated language proficiency bars, and a print-ready PDF layout.
 
 ---
 
@@ -10,12 +10,12 @@ Designed with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Aut
 
 | Feature | Description |
 | :--- | :--- |
+| **React + Vite Architecture** | Modular component structure with centralized resume data (`src/data/resumeData.js`), ready for future animations (e.g., Framer Motion). |
 | **Theme Switcher** | Toggle between **Light** (beige & deep autumn orange) and **Dark** (slate & autumn orange) modes, persisted via `localStorage` with `prefers-color-scheme` detection. |
 | **Scroll Progress & Spy** | Top reading-progress indicator and sticky glassmorphic navbar with automatic active-section highlighting. |
-| **Interactive Skills Grid** | Filter   **20 technical skills** by domain, search in real time, and click or press `Enter`/`Space` on any card to expand details. |
+| **Interactive Skills Grid** | Filter my **20 technical skills** by domain, search in real time, and click or press `Enter`/`Space` on any card to expand details. |
 | **Animated Languages** | Proficiency bars for **Portuguese (Native)** and **English (Advanced · C1)** animated on scroll. |
 | **Print / PDF Ready** | Dedicated `@media print` styles that hide interactive controls and format my resume cleanly for saving as a PDF. |
-| **Zero Dependencies** | Pure HTML5, CSS3, and vanilla JavaScript with inline SVG icons — works offline by opening `index.html` directly. |
 
 ---
 
@@ -44,22 +44,41 @@ Designed with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Aut
 
 ```text
 website/
-├── index.html    # Semantic HTML5 structure and resume content
-├── styles.css    # Theme tokens, responsive layout, animations, and print styles
-├── script.js     # Theme toggle, scroll-spy, coursework drawer, and skill filters
-└── README.md     # Project documentation
+├── index.html                    # Vite HTML entry point
+├── package.json                  # Scripts and React/Vite dependencies
+├── vite.config.js                # Vite configuration
+├── README.md                     # Project documentation
+└── src/
+    ├── main.jsx                  # React entry point
+    ├── App.jsx                   # Root layout, theme, scroll progress, and scroll-spy
+    ├── styles.css                # Theme tokens, responsive layout, animations, and print styles
+    ├── data/
+    │   └── resumeData.js         # Centralized resume content and metadata
+    └── components/
+        ├── Header.jsx            # Scroll progress bar and sticky navigation
+        ├── Hero.jsx              # About hero and Quick Profile card
+        ├── Education.jsx         # FEUP & Secondary School cards with coursework drawer
+        ├── Skills.jsx            # Filterable/searchable skills, soft skills, and hobbies
+        ├── Certificates.jsx      # Certificates & Awards cards
+        ├── Languages.jsx         # Animated language proficiency bars
+        ├── Contacts.jsx          # Contact cards grid
+        ├── Footer.jsx            # Footer and smooth Back-to-Top button
+        └── Icons.jsx             # Inline SVG icon components
 ```
 
 ---
 
 ## Running Locally
 
-### Option 1: Open Directly
-Open `index.html` in any modern web browser.
-
-### Option 2: Run a Local Server
 ```bash
 cd /home/tomas/Desktop/PersonalProjects/website
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
-Then visit `http://localhost:8000`.
+
+To build and preview the production bundle:
+
+```bash
+npm run build
+npm run preview
+```
