@@ -9,6 +9,20 @@ import { Contacts } from "./components/Contacts";
 import { Footer } from "./components/Footer";
 
 const THEME_STORAGE_KEY = "feup_resume_theme";
+const SEASON_STORAGE_KEY = "feup_resume_season";
+const VALID_SEASONS = new Set(["spring", "summer", "autumn", "winter"]);
+
+function getInitialSeason() {
+  try {
+    const saved = localStorage.getItem(SEASON_STORAGE_KEY);
+    if (saved && VALID_SEASONS.has(saved)) {
+      return saved;
+    }
+  } catch (_) {
+    // Ignore storage unavailability
+  }
+  return "autumn";
+}
 
 function getInitialTheme() {
   try {
@@ -33,6 +47,7 @@ function getInitialTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
+  const [season, setSeason] = useState(getInitialSeason);
   const [activeSection, setActiveSection] = useState("about");
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -44,6 +59,15 @@ export default function App() {
       // Ignore storage unavailability
     }
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-season", season);
+    try {
+      localStorage.setItem(SEASON_STORAGE_KEY, season);
+    } catch (_) {
+      // Ignore storage unavailability
+    }
+  }, [season]);
 
   useEffect(() => {
     function updateProgress() {
@@ -133,7 +157,7 @@ export default function App() {
         <Contacts />
       </main>
 
-      <Footer />
+      <Footer season={season} onSelectSeason={setSeason} />
     </>
   );
 }

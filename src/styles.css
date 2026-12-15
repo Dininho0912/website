@@ -59,6 +59,75 @@
   --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
 }
 
+/* Spring Palette (Golden Ratio: ~62% Sky Blue, ~24% Meadow Green, ~14% Blossom Rose) */
+[data-season="spring"] {
+  --bg: #eaf4fb;
+  --bg-alt: #dcecf8;
+  --surface: #f7fbfe;
+  --surface-muted: #e5f1fa;
+  --surface-glass: rgba(234, 244, 251, 0.86);
+  --text: #0f2537;
+  --text-muted: #335269;
+  --text-subtle: #53728a;
+  --border: #c5ddf0;
+  --border-strong: #a3c7e3;
+
+  --accent: #1d7a46;
+  --accent-hover: #156137;
+  --accent-soft: rgba(29, 122, 70, 0.12);
+  --accent-text: #166539;
+  --hero-glow: rgba(29, 122, 70, 0.18);
+
+  --floral: #d64b7a;
+  --floral-soft: rgba(214, 75, 122, 0.13);
+  --floral-text: #b53360;
+
+  --shadow-sm: 0 1px 2px rgba(15, 37, 55, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(15, 37, 55, 0.09);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 37, 55, 0.14);
+}
+
+[data-theme="dark"][data-season="spring"] {
+  --bg: #081426;
+  --bg-alt: #0d1d35;
+  --surface: #102440;
+  --surface-muted: #173052;
+  --surface-glass: rgba(8, 20, 38, 0.86);
+  --text: #edf6ff;
+  --text-muted: #bfd4ea;
+  --text-subtle: #8aa8c7;
+  --border: #1c3557;
+  --border-strong: #2b4c78;
+
+  --accent: #1f8a52;
+  --accent-hover: #28a463;
+  --accent-soft: rgba(31, 138, 82, 0.2);
+  --accent-text: #4ade80;
+  --hero-glow: rgba(31, 138, 82, 0.24);
+
+  --floral: #f4729e;
+  --floral-soft: rgba(244, 114, 158, 0.16);
+  --floral-text: #f9a8c4;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 26px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+[data-season="spring"] .status-dot {
+  background: var(--floral);
+}
+
+[data-season="spring"] .window-dots span:nth-child(2) {
+  background: var(--floral);
+}
+
+[data-season="spring"] .soft-pill,
+[data-season="spring"] .cert-icon-frame {
+  background: var(--floral-soft);
+  color: var(--floral-text);
+}
+
 *,
 *::before,
 *::after {
@@ -1192,6 +1261,104 @@ a.contact-card:hover {
 .back-to-top svg {
   width: 16px;
   height: 16px;
+}
+
+.footer-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.season-picker {
+  position: relative;
+}
+
+.season-btn {
+  gap: 8px;
+}
+
+.season-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition);
+}
+
+.season-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.season-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.season-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+
+.season-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 230px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 150;
+  display: grid;
+  gap: 4px;
+}
+
+.season-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.season-option:hover {
+  background: var(--surface-muted);
+}
+
+.season-option.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.season-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.season-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-alt);
 }
 
 /* Modal */

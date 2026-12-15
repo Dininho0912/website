@@ -1,3 +1,31 @@
+export const SEASONS = [
+  {
+    id: "spring",
+    label: "Spring",
+    hasCustomPalette: true,
+    swatches: ["#eaf4fb", "#1d7a46", "#d64b7a"],
+  },
+  {
+    id: "summer",
+    label: "Summer",
+    hasCustomPalette: false,
+    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+  },
+  {
+    id: "autumn",
+    label: "Autumn",
+    isDefault: true,
+    hasCustomPalette: true,
+    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+  },
+  {
+    id: "winter",
+    label: "Winter",
+    hasCustomPalette: false,
+    swatches: ["#f6f1e7", "#c2410c", "#ede4d3"],
+  },
+];
+
 export const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
