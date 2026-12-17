@@ -146,6 +146,8 @@ export default function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         scrollProgress={scrollProgress}
+        season={season}
+        onSelectSeason={setSeason}
       />
 
       <main id="main-content">

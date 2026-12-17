@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "../data/resumeData";
 import { Icon } from "./Icons";
+import { SeasonPicker } from "./SeasonPicker";
 
-export function Header({ activeSection, theme, onToggleTheme, scrollProgress }) {
+export function Header({
+  activeSection,
+  theme,
+  onToggleTheme,
+  scrollProgress,
+  season,
+  onSelectSeason,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -65,6 +73,13 @@ export function Header({ activeSection, theme, onToggleTheme, scrollProgress }) 
           </nav>
 
           <div className="nav-actions">
+            <SeasonPicker
+              id="header"
+              placement="down"
+              season={season}
+              onSelectSeason={onSelectSeason}
+            />
+
             <button
               type="button"
               id="theme-toggle"

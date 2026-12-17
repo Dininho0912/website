@@ -122,20 +122,157 @@
   --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
 }
 
+/* Summer Palette (Stronger Sky Blue, Sand Yellow & Coastal Teal / Royal-Teal, Sunset Orange & Jade) */
+[data-season="summer"] {
+  --bg: #b4e1fc;
+  --bg-alt: #9ad4f8;
+  --surface: #f0f9ff;
+  --surface-muted: #d6eefc;
+  --surface-glass: rgba(180, 225, 252, 0.86);
+  --text: #092036;
+  --text-muted: #1e4668;
+  --text-subtle: #386487;
+  --border: #7ec2ee;
+  --border-strong: #54ace4;
+
+  --accent: #d99b1e;
+  --accent-hover: #c28510;
+  --accent-soft: rgba(217, 155, 30, 0.2);
+  --accent-text: #8c5c06;
+  --hero-glow: rgba(217, 155, 30, 0.28);
+
+  --accent-secondary: #0d9488;
+  --accent-secondary-soft: rgba(13, 148, 136, 0.14);
+  --accent-secondary-text: #0f766e;
+
+  --shadow-sm: 0 1px 2px rgba(9, 32, 54, 0.07);
+  --shadow-md: 0 8px 24px -4px rgba(9, 32, 54, 0.11);
+  --shadow-lg: 0 20px 40px -12px rgba(9, 32, 54, 0.16);
+}
+
+[data-season="summer"]:not([data-theme="dark"]) .btn-primary,
+[data-season="summer"]:not([data-theme="dark"]) .filter-tab.active,
+[data-season="summer"]:not([data-theme="dark"]) .brand-mark,
+[data-season="summer"]:not([data-theme="dark"]) .skip-link {
+  color: #1c1406;
+}
+
+[data-theme="dark"][data-season="summer"] {
+  --bg: #071929;
+  --bg-alt: #0b2438;
+  --surface: #0f2f47;
+  --surface-muted: #143d59;
+  --surface-glass: rgba(7, 25, 41, 0.86);
+  --text: #edf8fc;
+  --text-muted: #bad9e6;
+  --text-subtle: #82b0c4;
+  --border: #194563;
+  --border-strong: #245d82;
+
+  --accent: #d94e14;
+  --accent-hover: #f06224;
+  --accent-soft: rgba(217, 78, 20, 0.22);
+  --accent-text: #ff8a50;
+  --hero-glow: rgba(217, 78, 20, 0.28);
+
+  --accent-secondary: #14b88a;
+  --accent-secondary-soft: rgba(20, 184, 138, 0.18);
+  --accent-secondary-text: #5eead4;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 26px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Winter Palette (Frost Baby Blue, Crimson Red & Snow White / Deep Midnight Blue, Crimson & White) */
+[data-season="winter"] {
+  --bg: #dff0fc;
+  --bg-alt: #cde5f7;
+  --surface: #ffffff;
+  --surface-muted: #edf6fd;
+  --surface-glass: rgba(223, 240, 252, 0.88);
+  --text: #0f2236;
+  --text-muted: #32506b;
+  --text-subtle: #557491;
+  --border: #bad7ee;
+  --border-strong: #92bee0;
+
+  --accent: #c41e3a;
+  --accent-hover: #9f172e;
+  --accent-soft: rgba(196, 30, 58, 0.12);
+  --accent-text: #ad1831;
+  --hero-glow: rgba(196, 30, 58, 0.18);
+
+  --accent-secondary: #ffffff;
+  --accent-secondary-soft: rgba(255, 255, 255, 0.9);
+  --accent-secondary-text: #9f172e;
+
+  --shadow-sm: 0 1px 2px rgba(15, 34, 54, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(15, 34, 54, 0.09);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 34, 54, 0.14);
+}
+
+[data-season="winter"]:not([data-theme="dark"]) .edu-card .badge,
+[data-season="winter"]:not([data-theme="dark"]) .cert-status-badge,
+[data-season="winter"]:not([data-theme="dark"]) .soft-pill,
+[data-season="winter"]:not([data-theme="dark"]) .cert-icon-frame {
+  border: 1px solid rgba(196, 30, 58, 0.22);
+}
+
+[data-theme="dark"][data-season="winter"] {
+  --bg: #040b18;
+  --bg-alt: #071226;
+  --surface: #0b1933;
+  --surface-muted: #112347;
+  --surface-glass: rgba(4, 11, 24, 0.88);
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --border: #162b52;
+  --border-strong: #234075;
+
+  --accent: #dc2626;
+  --accent-hover: #ef4444;
+  --accent-soft: rgba(220, 38, 38, 0.2);
+  --accent-text: #f87171;
+  --hero-glow: rgba(220, 38, 38, 0.22);
+
+  --accent-secondary: #ffffff;
+  --accent-secondary-soft: rgba(255, 255, 255, 0.14);
+  --accent-secondary-text: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 26px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"][data-season="winter"] .window-dots span:nth-child(3) {
+  background: #22c55e;
+}
+
 /* Shared Seasonal Accent Rules (Golden Ratio ~14% Secondary Accent) */
 .status-dot,
 .window-dots span:nth-child(2) {
   background: var(--accent-secondary);
 }
 
-[data-theme="dark"]:not([data-season="spring"]) .status-pill,
-[data-theme="dark"]:not([data-season="spring"]) .edu-card .badge,
-[data-theme="dark"]:not([data-season="spring"]) .cert-status-badge,
-[data-theme="dark"]:not([data-season="spring"]) .soft-pill {
+[data-theme="dark"][data-season="autumn"] .status-pill,
+[data-theme="dark"][data-season="autumn"] .edu-card .badge,
+[data-theme="dark"][data-season="autumn"] .cert-status-badge,
+[data-theme="dark"][data-season="autumn"] .soft-pill,
+[data-theme="dark"][data-season="winter"] .status-pill,
+[data-theme="dark"][data-season="winter"] .edu-card .badge,
+[data-theme="dark"][data-season="winter"] .cert-status-badge,
+[data-theme="dark"][data-season="winter"] .soft-pill,
+[data-theme="dark"]:not([data-season]) .status-pill,
+[data-theme="dark"]:not([data-season]) .edu-card .badge,
+[data-theme="dark"]:not([data-season]) .cert-status-badge,
+[data-theme="dark"]:not([data-season]) .soft-pill {
   border: 1px solid rgba(248, 250, 252, 0.18);
 }
 
-[data-theme="dark"]:not([data-season="spring"]) .window-dots span:nth-child(3) {
+[data-theme="dark"][data-season="autumn"] .window-dots span:nth-child(3),
+[data-theme="dark"]:not([data-season]) .window-dots span:nth-child(3) {
   background: rgba(248, 250, 252, 0.55);
 }
 
@@ -1332,7 +1469,6 @@ a.contact-card:hover {
 
 .season-menu {
   position: absolute;
-  bottom: calc(100% + 8px);
   right: 0;
   min-width: 230px;
   padding: 6px;
@@ -1343,6 +1479,20 @@ a.contact-card:hover {
   z-index: 150;
   display: grid;
   gap: 4px;
+}
+
+.season-menu-up {
+  bottom: calc(100% + 8px);
+}
+
+.season-menu-down {
+  top: calc(100% + 8px);
+}
+
+@media (max-width: 600px) {
+  .nav-actions .season-btn-label {
+    display: none;
+  }
 }
 
 .season-option {
