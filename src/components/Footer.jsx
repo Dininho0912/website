@@ -1,7 +1,7 @@
 import { Icon } from "./Icons";
 import { SeasonPicker } from "./SeasonPicker";
 
-export function Footer({ season, onSelectSeason }) {
+export function Footer({ season, autoSeason, onSelectSeason }) {
   function handleBackToTop(event) {
     event.preventDefault();
     const reduceMotion =
@@ -25,6 +25,7 @@ export function Footer({ season, onSelectSeason }) {
             id="footer"
             placement="up"
             season={season}
+            autoSeason={autoSeason}
             onSelectSeason={onSelectSeason}
           />
 

@@ -2,7 +2,7 @@
 
 My personal, responsive resume website built with **React + Vite** while studying **Informatics and Computing Engineering (L.EIC)** at **FEUP — Faculdade de Engenharia da Universidade do Porto**.
 
-I designed it with a warm **Beige & Deep Autumn Orange** light theme, a **Slate & Autumn Orange** dark theme, interactive skill filtering and search, animated language proficiency bars, and a print-ready PDF layout.
+I designed it around four seasonal color palettes (**Autumn** as default, plus **Spring**, **Summer**, and **Winter**), each with **Light** and **Dark** modes, interactive skill filtering and search, animated language proficiency bars, and a print-ready PDF layout.
 
 ---
 
@@ -11,8 +11,8 @@ I designed it with a warm **Beige & Deep Autumn Orange** light theme, a **Slate 
 | Feature | Description |
 | :--- | :--- |
 | **React + Vite Architecture** | Modular component structure with centralized resume data (`src/data/resumeData.js`), ready for future animations (e.g., Framer Motion). |
-| **Theme Switcher** | Toggle between **Light** (beige & deep autumn orange) and **Dark** (slate & autumn orange) modes, persisted via `localStorage` with `prefers-color-scheme` detection. |
-| **Scroll Progress & Spy** | Top reading-progress indicator and sticky glassmorphic navbar with automatic active-section highlighting. |
+| **Theme & Season Switcher** | Toggle between **Light** and **Dark** modes and switch across four golden-ratio seasonal palettes (**Autumn** default, **Spring**, **Summer**, **Winter**) from the header or footer picker, persisted via `localStorage` with `prefers-color-scheme` detection. |
+| **Scroll Progress & Spy** | Gradient top reading-progress indicator (`--accent` to `--accent-secondary`) and sticky glassmorphic navbar with automatic active-section highlighting. |
 | **Interactive Skills Grid** | Filter my **20 technical skills** by domain, search in real time, and click or press `Enter`/`Space` on any card to expand details. |
 | **Animated Languages** | Proficiency bars for **Portuguese (Native)** and **English (Advanced · C1)** animated on scroll. |
 | **Print / PDF Ready** | Dedicated `@media print` styles that hide interactive controls and format my resume cleanly for saving as a PDF. |
@@ -50,19 +50,20 @@ website/
 ├── README.md                     # Project documentation
 └── src/
     ├── main.jsx                  # React entry point
-    ├── App.jsx                   # Root layout, theme, scroll progress, and scroll-spy
-    ├── styles.css                # Theme tokens, responsive layout, animations, and print styles
+    ├── App.jsx                   # Root layout, theme/season state, scroll progress, and scroll-spy
+    ├── styles.css                # Seasonal/theme tokens, responsive layout, animations, and print styles
     ├── data/
-    │   └── resumeData.js         # Centralized resume content and metadata
+    │   └── resumeData.js         # Centralized resume content, seasons, and metadata
     └── components/
-        ├── Header.jsx            # Scroll progress bar and sticky navigation
+        ├── Header.jsx            # Scroll progress bar, sticky navigation, palette & theme controls
         ├── Hero.jsx              # About hero and Quick Profile card
         ├── Education.jsx         # FEUP & Secondary School cards with coursework drawer
         ├── Skills.jsx            # Filterable/searchable skills, soft skills, and hobbies
         ├── Certificates.jsx      # Certificates & Awards cards
         ├── Languages.jsx         # Animated language proficiency bars
         ├── Contacts.jsx          # Contact cards grid
-        ├── Footer.jsx            # Footer and smooth Back-to-Top button
+        ├── Footer.jsx            # Footer, palette picker, and smooth Back-to-Top button
+        ├── SeasonPicker.jsx      # Reusable seasonal palette switcher menu (header & footer)
         └── Icons.jsx             # Inline SVG icon components
 ```
 

@@ -118,9 +118,8 @@ export function Skills() {
                   <span className="skill-domain">{skill.domain}</span>
                 </div>
                 <h3 className="skill-name">{skill.name}</h3>
-                <p className="skill-brief">{skill.brief}</p>
                 <div className="skill-detail">
-                  <p>{skill.detail}</p>
+                  <p>{skill.brief}</p>
                 </div>
               </article>
             );

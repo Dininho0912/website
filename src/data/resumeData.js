@@ -1,5 +1,12 @@
 export const SEASONS = [
   {
+    id: "auto",
+    label: "Auto",
+    isDefault: true,
+    hasCustomPalette: true,
+    swatches: [],
+  },
+  {
     id: "spring",
     label: "Spring",
     hasCustomPalette: true,
@@ -14,7 +21,6 @@ export const SEASONS = [
   {
     id: "autumn",
     label: "Autumn",
-    isDefault: true,
     hasCustomPalette: true,
     swatches: ["#f6f1e7", "#c2410c", "#d97706"],
   },

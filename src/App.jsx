@@ -10,7 +10,32 @@ import { Footer } from "./components/Footer";
 
 const THEME_STORAGE_KEY = "feup_resume_theme";
 const SEASON_STORAGE_KEY = "feup_resume_season";
-const VALID_SEASONS = new Set(["spring", "summer", "autumn", "winter"]);
+const VALID_SEASONS = new Set(["auto", "spring", "summer", "autumn", "winter"]);
+
+function getMeteorologicalSeason(date = new Date()) {
+  const month = date.getMonth();
+  if (month >= 2 && month <= 4) return "spring";
+  if (month >= 5 && month <= 7) return "summer";
+  if (month >= 8 && month <= 10) return "autumn";
+  return "winter";
+}
+
+function getTimeBasedTheme(date = new Date()) {
+  const hour = date.getHours();
+  return hour >= 7 && hour < 19 ? "light" : "dark";
+}
+
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") {
+      return saved;
+    }
+  } catch (_) {
+    // Ignore storage unavailability
+  }
+  return null;
+}
 
 function getInitialSeason() {
   try {
@@ -21,53 +46,49 @@ function getInitialSeason() {
   } catch (_) {
     // Ignore storage unavailability
   }
-  return "autumn";
+  return "auto";
 }
 
 function getInitialTheme() {
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") {
-      return saved;
-    }
-  } catch (_) {
-    // Ignore storage unavailability
-  }
-
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-
-  return "light";
+  return getSavedTheme() ?? getTimeBasedTheme();
 }
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [season, setSeason] = useState(getInitialSeason);
+  const [autoSeason, setAutoSeason] = useState(getMeteorologicalSeason);
   const [activeSection, setActiveSection] = useState("about");
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const resolvedSeason = season === "auto" ? autoSeason : season;
+
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch (_) {
-      // Ignore storage unavailability
-    }
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-season", season);
+    document.documentElement.setAttribute("data-season", resolvedSeason);
+  }, [resolvedSeason]);
+
+  useEffect(() => {
     try {
       localStorage.setItem(SEASON_STORAGE_KEY, season);
     } catch (_) {
       // Ignore storage unavailability
     }
   }, [season]);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      const now = new Date();
+      setAutoSeason(getMeteorologicalSeason(now));
+      if (getSavedTheme() === null) {
+        setTheme(getTimeBasedTheme(now));
+      }
+    }, 60_000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   useEffect(() => {
     function updateProgress() {
@@ -128,7 +149,15 @@ export default function App() {
   }, []);
 
   function handleToggleTheme() {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (_) {
+        // Ignore storage unavailability
+      }
+      return next;
+    });
   }
 
   function handlePrint() {
@@ -147,6 +176,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         scrollProgress={scrollProgress}
         season={season}
+        autoSeason={autoSeason}
         onSelectSeason={setSeason}
       />
 
@@ -159,7 +189,11 @@ export default function App() {
         <Contacts />
       </main>
 
-      <Footer season={season} onSelectSeason={setSeason} />
+      <Footer
+        season={season}
+        autoSeason={autoSeason}
+        onSelectSeason={setSeason}
+      />
     </>
   );
 }

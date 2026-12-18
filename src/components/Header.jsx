@@ -9,6 +9,7 @@ export function Header({
   onToggleTheme,
   scrollProgress,
   season,
+  autoSeason,
   onSelectSeason,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,6 +78,7 @@ export function Header({
               id="header"
               placement="down"
               season={season}
+              autoSeason={autoSeason}
               onSelectSeason={onSelectSeason}
             />
 
@@ -97,7 +99,7 @@ export function Header({
               type="button"
               id="mobile-menu-toggle"
               className="icon-btn mobile-only"
-              aria-label="Open navigation menu"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               aria-controls="site-nav"
               onClick={() => setMenuOpen((prev) => !prev)}

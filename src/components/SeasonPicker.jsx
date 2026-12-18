@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { SEASONS } from "../data/resumeData";
 import { Icon } from "./Icons";
 
-export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
+export function SeasonPicker({
+  season,
+  autoSeason,
+  onSelectSeason,
+  placement = "up",
+  id,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pickerRef = useRef(null);
   const menuId = `season-menu-${id}`;
@@ -33,6 +39,16 @@ export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
   const currentSeason =
     SEASONS.find((item) => item.id === season) ||
     SEASONS.find((item) => item.isDefault);
+  const autoSeasonMeta =
+    SEASONS.find((item) => item.id === autoSeason) || currentSeason;
+  const triggerSwatches =
+    currentSeason.id === "auto"
+      ? autoSeasonMeta.swatches
+      : currentSeason.swatches;
+  const triggerLabel =
+    currentSeason.id === "auto"
+      ? `Auto (${autoSeasonMeta.label})`
+      : currentSeason.label;
 
   return (
     <div className="season-picker no-print" ref={pickerRef}>
@@ -47,7 +63,7 @@ export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
         onClick={() => setMenuOpen((prev) => !prev)}
       >
         <span className="season-swatches" aria-hidden="true">
-          {currentSeason.swatches.slice(0, 2).map((color) => (
+          {triggerSwatches.slice(0, 2).map((color) => (
             <span
               key={color}
               className="season-swatch"
@@ -55,7 +71,7 @@ export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
             />
           ))}
         </span>
-        <span className="season-btn-label">Palette: {currentSeason.label}</span>
+        <span className="season-btn-label">Palette: {triggerLabel}</span>
         <Icon name="chevronDown" />
       </button>
 
@@ -68,6 +84,8 @@ export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
         >
           {SEASONS.map((option) => {
             const isActive = option.id === season;
+            const optionSwatches =
+              option.id === "auto" ? autoSeasonMeta.swatches : option.swatches;
             const tagText = option.isDefault
               ? "Default"
               : !option.hasCustomPalette
@@ -88,7 +106,7 @@ export function SeasonPicker({ season, onSelectSeason, placement = "up", id }) {
               >
                 <span className="season-option-left">
                   <span className="season-swatches" aria-hidden="true">
-                    {option.swatches.map((color) => (
+                    {optionSwatches.map((color) => (
                       <span
                         key={color}
                         className="season-swatch"
